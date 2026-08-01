@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Jireh Sensing — design tokens
+   The entire brand hinges on --color-accent. Swap that one
+   value to re-skin the site to the client's real brand colour.
+   ============================================================ */
+
+@theme {
+  /* Neutral ramp — warm-tinted greys so the whites don't read clinical */
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #16161a;
+  --color-graphite: #3d3d44;
+  --color-slate: #6b6b75;
+  --color-mist: #9a9aa4;
+  --color-line: #e4e4e7;
+  --color-line-soft: #efeff1;
+  --color-paper: #ffffff;
+  --color-paper-warm: #f7f7f5;
+  --color-paper-cool: #f2f4f3;
+
+  /* Accent */
+  --color-accent: #ff4d14;
+  --color-accent-soft: #ff7a4d;
+  --color-accent-wash: #fff1ec;
+
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Display scale — clamped so headlines stay huge but never overflow */
+  --text-display: clamp(2.75rem, 8vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.04em;
+
+  --text-headline: clamp(2rem, 5vw, 4.25rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.035em;
+
+  --text-title: clamp(1.5rem, 2.6vw, 2.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.015em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis owns scrolling; disable native smooth so the two don't fight */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---- Reusable utilities ------------------------------------ */
+
+/* Small uppercase technical label, used for eyebrows and indices */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Page gutter — consistent across every section */
+@utility gutter {
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 90rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Animated underline for text links */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.45s var(--ease-out-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Marquee for the trust bar */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Slow pulse for the "live signal" dots */
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+/* Sweep used on the sensor detection-field graphics */
+@keyframes sweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.animate-signal {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
+/* Respect users who don't want motion — kill everything, show final state */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
