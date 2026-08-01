@@ -48,11 +48,41 @@ src/
     site/                 nav, footer, form, shared UI
 ```
 
-## Design system
+## Design system & themes
 
-Tokens live in `src/app/globals.css` under `@theme`. The palette is strict
-neutral plus one accent — **swap `--color-accent` alone to re-skin the whole
-site** to the client's real brand colour.
+Tokens live in `src/app/globals.css`. **No component or SVG hardcodes a hex
+value** — every colour resolves through a token, which is what lets the site
+re-skin at runtime.
+
+Three palettes ship, switchable from the dropdown in the navbar:
+
+| Theme | Character |
+| --- | --- |
+| **Original** | Signal orange on warm neutral — bold, modern, product-led |
+| **Navy & Gold** | Deep navy + royal blue + gold accent, solid navy header |
+| **Midnight** | Dark chassis with signal cyan; renders lit against dark |
+
+The picker writes `data-theme` on `<html>` and persists to `localStorage`. An
+inline script in `layout.tsx` re-applies it before first paint, so navigating
+between pages never flashes the default palette.
+
+**To add a theme:** copy a `:root[data-theme="…"]` block in `globals.css`,
+change the values, and register it in `src/lib/themes.ts`. Nothing else.
+
+**To lock one in:** move the winning block's values into `@theme`, delete the
+others, and remove `<ThemeSwitcher />` from `nav.tsx`. A public theme switcher
+on the final client site reads as indecision, so it should not ship.
+
+Notable token groups beyond the neutral ramp and accent:
+
+- `--color-cta*` — solid buttons, kept separate from `accent` so a theme can
+  have blue buttons with a gold hover
+- `--color-invert*` — the dark alternating sections. In Midnight this is a
+  *lighter* panel rather than a flip to white, so the rhythm survives
+- `--color-art-*` — non-metal parts of the product SVGs (enclosures, tank
+  walls, liquid). Without these the level sensor's tank glares white on dark
+- `--nav-bg` / `--nav-bg-scrolled` — not flat colours, so they sit outside
+  `@theme`
 
 Type is Geist Sans with Geist Mono for the small uppercase technical labels
 (`.label`). Section padding comes from `<Section>`, page gutters from the

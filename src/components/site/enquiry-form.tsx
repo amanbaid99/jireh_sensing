@@ -117,7 +117,7 @@ export function EnquiryForm() {
       <div className="flex flex-wrap items-center gap-5 pt-2">
         <button
           type="submit"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[0.925rem] text-paper transition-colors duration-300 hover:bg-accent"
+          className="group inline-flex items-center gap-2.5 rounded-full bg-cta px-6 py-3.5 text-[0.925rem] text-cta-fg transition-colors duration-300 hover:bg-cta-hover hover:text-cta-hover-fg"
         >
           Send enquiry
           <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />

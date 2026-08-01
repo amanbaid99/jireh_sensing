@@ -38,12 +38,12 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section className="bg-ink text-paper">
+      <Section className="bg-invert text-invert-fg">
         <div className="gutter">
           <Stagger className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4" gap={0.1}>
             {stats.map((stat) => (
               <StaggerItem key={stat.label}>
-                <div className="border-t border-paper/15 pt-6">
+                <div className="border-t border-invert-fg/15 pt-6">
                   <div className="text-[2.75rem] font-medium tracking-[-0.045em] md:text-[3.5rem]">
                     <Counter
                       value={stat.value}
@@ -51,7 +51,7 @@ export default function AboutPage() {
                       decimals={stat.value % 1 !== 0 ? 1 : 0}
                     />
                   </div>
-                  <p className="mt-2 max-w-[16rem] text-[0.9rem] leading-relaxed text-paper/50">
+                  <p className="mt-2 max-w-[16rem] text-[0.9rem] leading-relaxed text-invert-fg/50">
                     {stat.label}
                   </p>
                 </div>

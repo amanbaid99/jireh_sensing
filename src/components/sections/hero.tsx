@@ -35,7 +35,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 opacity-[0.5]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #e4e4e7 1px, transparent 1px), linear-gradient(to bottom, #e4e4e7 1px, transparent 1px)",
+            "linear-gradient(to right, var(--color-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px)",
           backgroundSize: "96px 96px",
           maskImage:
             "radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%)",

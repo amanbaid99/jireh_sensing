@@ -11,7 +11,7 @@ export function Wordmark({
   /** Render the mark in currentColor instead of the accent (for dark footers). */
   mono?: boolean;
 }) {
-  const accent = mono ? "currentColor" : "#ff4d14";
+  const accent = mono ? "currentColor" : "var(--color-accent)";
 
   return (
     <svg

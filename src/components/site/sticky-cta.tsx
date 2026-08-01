@@ -31,14 +31,14 @@ export function StickyCta() {
           <div className="gutter pb-5">
             <div className="mx-auto flex max-w-3xl items-center justify-between gap-6 rounded-full border border-line bg-paper/90 py-2.5 pl-6 pr-2.5 shadow-[0_8px_40px_-12px_rgba(10,10,11,0.18)] backdrop-blur-xl">
               <div className="flex items-center gap-3">
-                <span className="h-2 w-2 rounded-full bg-[#22c55e] animate-signal" />
+                <span className="h-2 w-2 rounded-full bg-readout animate-signal" />
                 <p className="text-[0.9rem] tracking-[-0.01em] text-graphite">
                   Engineers available now — most enquiries answered same day
                 </p>
               </div>
               <Link
                 href="/contact"
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.875rem] text-paper transition-colors hover:bg-accent"
+                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-[0.875rem] text-cta-fg transition-colors hover:bg-cta-hover hover:text-cta-hover-fg"
               >
                 Request a quote
                 <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />

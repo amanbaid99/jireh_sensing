@@ -60,21 +60,21 @@ function PanelIcon({ kind }: { kind: "spec" | "support" }) {
       {kind === "spec" ? (
         // Calipers measuring a part
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden>
-          <path d="M6 4v20M26 4v20" stroke="#0a0a0b" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M6 24h6M20 24h6" stroke="#0a0a0b" strokeWidth="1.6" strokeLinecap="round" />
-          <rect x="12" y="18" width="8" height="10" rx="1.5" fill="#ff4d14" />
-          <path d="M6 9h4M6 14h4M22 9h4M22 14h4" stroke="#9a9aa4" strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M6 4v20M26 4v20" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M6 24h6M20 24h6" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="12" y="18" width="8" height="10" rx="1.5" fill="var(--color-accent)" />
+          <path d="M6 9h4M6 14h4M22 9h4M22 14h4" stroke="var(--color-mist)" strokeWidth="1.3" strokeLinecap="round" />
         </svg>
       ) : (
         // Shield with a signal tick
         <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden>
           <path
             d="M16 3l11 4v9c0 7-4.6 11.4-11 13-6.4-1.6-11-6-11-13V7l11-4z"
-            stroke="#0a0a0b"
+            stroke="var(--color-ink)"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
-          <path d="M11 16l3.5 3.5L21 13" stroke="#ff4d14" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M11 16l3.5 3.5L21 13" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
     </div>

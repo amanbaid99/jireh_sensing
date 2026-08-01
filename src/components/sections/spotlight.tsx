@@ -59,7 +59,7 @@ export function Spotlight() {
   });
 
   return (
-    <section className="bg-ink text-paper">
+    <section className="bg-invert text-invert-fg">
       {/* Tall track: 4 annotation beats + a lead-in and lead-out */}
       <div ref={ref} className="relative h-[420vh]">
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
@@ -110,7 +110,7 @@ export function Spotlight() {
             {ANNOTATIONS.map((_, i) => (
               <Tick key={i} index={i} progress={scrollYProgress} reduced={!!reduced} />
             ))}
-            <span className="label ml-2 text-paper/35">Scroll</span>
+            <span className="label ml-2 text-invert-fg/35">Scroll</span>
           </div>
         </div>
       </div>
@@ -160,10 +160,10 @@ function Annotation({
       className={`absolute z-10 flex w-[46%] max-w-[15rem] flex-col md:w-[38%] ${positional}`}
     >
       <span className="label text-accent">{String(index + 1).padStart(2, "0")}</span>
-      <h3 className="mt-2 text-[0.95rem] font-medium tracking-[-0.02em] text-paper md:text-[1.05rem]">
+      <h3 className="mt-2 text-[0.95rem] font-medium tracking-[-0.02em] text-invert-fg md:text-[1.05rem]">
         {data.label}
       </h3>
-      <p className="mt-1.5 text-[0.78rem] leading-relaxed text-paper/50 md:text-[0.85rem]">
+      <p className="mt-1.5 text-[0.78rem] leading-relaxed text-invert-fg/50 md:text-[0.85rem]">
         {data.body}
       </p>
     </motion.div>
@@ -193,7 +193,7 @@ function Leader({
         y1={line.y1}
         x2={line.x2}
         y2={line.y2}
-        stroke="#ff4d14"
+        stroke="var(--color-accent)"
         strokeWidth="0.25"
         vectorEffect="non-scaling-stroke"
         style={reduced ? { opacity: 0.65 } : { opacity, pathLength }}
@@ -202,7 +202,7 @@ function Leader({
         cx={line.x2}
         cy={line.y2}
         r="0.55"
-        fill="#ff4d14"
+        fill="var(--color-accent)"
         style={reduced ? { opacity: 1 } : { opacity }}
       />
     </>

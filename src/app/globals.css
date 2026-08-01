@@ -2,8 +2,18 @@
 
 /* ============================================================
    Jireh Sensing — design tokens
-   The entire brand hinges on --color-accent. Swap that one
-   value to re-skin the site to the client's real brand colour.
+
+   Every colour in the site resolves through one of the tokens
+   below. Nothing hardcodes a hex value, including the SVG product
+   art — which is what lets the whole site re-skin at runtime.
+
+   `@theme` holds the ORIGINAL palette (the default when no
+   data-theme is set). Alternate themes further down override the
+   same names under `:root[data-theme="…"]`, which outranks the
+   plain `:root` rule Tailwind emits.
+
+   To add a theme: copy a block, change the values, and register it
+   in src/lib/themes.ts. No component changes needed.
    ============================================================ */
 
 @theme {
@@ -23,6 +33,33 @@
   --color-accent: #ff4d14;
   --color-accent-soft: #ff7a4d;
   --color-accent-wash: #fff1ec;
+
+  /* Solid buttons. Separate from `accent` so a theme can have, say,
+     blue buttons with a gold hover without touching the accent colour. */
+  --color-cta: #0a0a0b;
+  --color-cta-fg: #ffffff;
+  --color-cta-hover: #ff4d14;
+  --color-cta-hover-fg: #ffffff;
+
+  /* Inverted sections (spotlight, stats, footer). In light themes this
+     is near-black; in the dark theme it's a *lighter* panel, so the
+     alternation survives instead of flipping to white. */
+  --color-invert: #0a0a0b;
+  --color-invert-fg: #ffffff;
+
+  /* Incidental colours the product art and hero background depend on */
+  --color-grid: #e4e4e7;
+  --color-readout: #4ade9a;
+  --color-readout-bg: #0d3b34;
+  --color-art-shadow: #0a0a0b;
+  /* Non-metal parts in the product art — enclosures, tank walls, liquid.
+     These must track the theme or they glare as white slabs on dark. */
+  --color-art-body: #e8e9ec;
+  --color-art-edge: #c9cbd2;
+  --color-art-liquid: #dbe6ea;
+  --color-art-liquid-line: #9fb8c2;
+  --color-nav-fg: #0a0a0b;
+  --color-nav-border: #e4e4e7;
 
   --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -47,14 +84,107 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Nav bar surfaces aren't flat colours (transparent at the top of the
+   page, translucent once scrolled), so they live outside @theme. */
 :root {
+  --nav-bg: transparent;
+  --nav-bg-scrolled: rgb(255 255 255 / 0.85);
   --background: var(--color-paper);
   --foreground: var(--color-ink);
+}
+
+/* ---- THEME 2 — Navy & Gold --------------------------------
+   Deep navy for authority, royal blue for the interactive layer,
+   gold used sparingly as an accent only. Solid navy header. */
+:root[data-theme="navy"] {
+  --color-ink: #0b2d4d;
+  --color-ink-soft: #123a61;
+  --color-graphite: #1f2933;
+  --color-slate: #667085;
+  --color-mist: #98a2b3;
+  --color-line: #dce3ea;
+  --color-line-soft: #eaeff4;
+  --color-paper: #ffffff;
+  --color-paper-warm: #f1f4f7;
+  --color-paper-cool: #f1f4f7;
+
+  --color-accent: #d4a72c;
+  --color-accent-soft: #e3be5a;
+  --color-accent-wash: #fbf5e6;
+
+  --color-cta: #1565c0;
+  --color-cta-fg: #ffffff;
+  --color-cta-hover: #d4a72c;
+  /* Navy text on gold — white on gold fails contrast badly */
+  --color-cta-hover-fg: #0b2d4d;
+
+  --color-invert: #0b2d4d;
+  --color-invert-fg: #ffffff;
+
+  --color-grid: #dce3ea;
+  --color-readout: #5ad1b4;
+  --color-readout-bg: #06283f;
+  --color-art-shadow: #0b2d4d;
+  --color-art-body: #e8edf2;
+  --color-art-edge: #c3cdd8;
+  --color-art-liquid: #d6e4ee;
+  --color-art-liquid-line: #8fa9bd;
+  --color-nav-fg: #ffffff;
+  --color-nav-border: rgb(255 255 255 / 0.16);
+
+  --nav-bg: #0b2d4d;
+  --nav-bg-scrolled: rgb(11 45 77 / 0.94);
+}
+
+/* ---- THEME 3 — Midnight Instrument -------------------------
+   Dark-first. Reads like an HMI / oscilloscope: near-black
+   chassis, signal-cyan accent, product renders lit against dark
+   the way the reference sites shoot hardware. */
+:root[data-theme="midnight"] {
+  --color-ink: #f4f6f8;
+  --color-ink-soft: #e4e8ec;
+  --color-graphite: #b6bfc9;
+  --color-slate: #8a94a1;
+  --color-mist: #5e6874;
+  --color-line: #232a33;
+  --color-line-soft: #1b222a;
+  --color-paper: #0b0e11;
+  --color-paper-warm: #10141a;
+  --color-paper-cool: #151a21;
+
+  --color-accent: #22d3ee;
+  --color-accent-soft: #67e8f9;
+  --color-accent-wash: #0e2a32;
+
+  /* Light button on a dark page, cyan on hover */
+  --color-cta: #f4f6f8;
+  --color-cta-fg: #0b0e11;
+  --color-cta-hover: #22d3ee;
+  --color-cta-hover-fg: #04222a;
+
+  /* A lifted panel rather than an inversion to white */
+  --color-invert: #131920;
+  --color-invert-fg: #f4f6f8;
+
+  --color-grid: #232a33;
+  --color-readout: #22d3ee;
+  --color-readout-bg: #06232b;
+  --color-art-shadow: #000000;
+  --color-art-body: #2b333d;
+  --color-art-edge: #39424d;
+  --color-art-liquid: #14323d;
+  --color-art-liquid-line: #2a5f72;
+  --color-nav-fg: #f4f6f8;
+  --color-nav-border: #232a33;
+
+  --nav-bg: transparent;
+  --nav-bg-scrolled: rgb(11 14 17 / 0.85);
 }
 
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--color-paper);
 }
 
 /* Lenis owns scrolling; disable native smooth so the two don't fight */
@@ -70,15 +200,17 @@ html.lenis body {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  /* Softens the switch between themes without animating every child */
+  transition: background-color 0.4s var(--ease-out-expo);
 }
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-cta-hover-fg);
 }
 
 /* ---- Reusable utilities ------------------------------------ */

@@ -28,9 +28,11 @@ export function ButtonLink({
   className?: string;
 }) {
   const styles = {
-    solid: "bg-ink text-paper hover:bg-accent",
+    solid:
+      "bg-cta text-cta-fg hover:bg-cta-hover hover:text-cta-hover-fg",
     outline: "border border-line text-ink hover:border-ink",
-    light: "bg-paper text-ink hover:bg-accent hover:text-paper",
+    light:
+      "bg-paper text-ink hover:bg-cta-hover hover:text-cta-hover-fg",
   }[variant];
 
   return (
@@ -76,10 +78,12 @@ export function Eyebrow({
 }) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
+      <span className="h-px w-8 bg-accent" />
       <span
-        className={`h-px w-8 ${tone === "dark" ? "bg-accent" : "bg-accent"}`}
-      />
-      <span className={`label ${tone === "dark" ? "text-slate" : "text-paper/50"}`}>
+        className={`label ${
+          tone === "dark" ? "text-slate" : "text-invert-fg/50"
+        }`}
+      >
         {children}
       </span>
     </div>
