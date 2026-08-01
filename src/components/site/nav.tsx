@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
 import { nav, company } from "@/lib/content";
 import { Wordmark } from "./wordmark";
+import { LogoSwitcher } from "./logo-switcher";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -62,6 +63,8 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <LogoSwitcher />
+
             <Link
               href="/contact"
               className="hidden items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-[0.85rem] text-cta-fg transition-colors hover:bg-cta-hover hover:text-cta-hover-fg md:inline-flex"

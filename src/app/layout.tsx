@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { StickyCta, ScrollProgress } from "@/components/site/sticky-cta";
 import { company } from "@/lib/content";
+import { logoInitScript } from "@/lib/logos";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,7 +64,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Settles the chosen logo mark before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: logoInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-paper">
         <SmoothScroll />
         <ScrollProgress />

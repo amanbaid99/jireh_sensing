@@ -88,6 +88,54 @@ Type is Geist Sans with Geist Mono for the small uppercase technical labels
 (`.label`). Section padding comes from `<Section>`, page gutters from the
 `.gutter` utility — use those rather than one-off spacing so the rhythm holds.
 
+## Logo options
+
+Five candidate marks ship, switchable from the picker in the navbar:
+
+| Mark | Idea |
+| --- | --- |
+| **Signal Arcs** | Emission radiating from a sensing point |
+| **Aperture** | Segmented lens ring — vision, precision |
+| **Waveform** | Square-wave trace — the signal itself |
+| **Caliper** | Measurement between two limits |
+| **Hex Node** | Fitting profile around a sensing point |
+
+All five live in `wordmark.tsx`, each drawn inside the same 34×28 slot so the
+lockup and the position of "JIREH" never shift between them. They are all in
+the DOM and gated by CSS on `<html data-logo>`, set by a pre-paint script — so
+the chosen mark is correct on the first painted frame rather than swapping in
+after hydration.
+
+**To lock one in:** delete the other four `<g data-logo-mark>` blocks from
+`wordmark.tsx`, remove the `data-logo` CSS block from `globals.css`, drop
+`<LogoSwitcher />` from `nav.tsx`, and delete `logo-switcher.tsx` /
+`lib/logos.ts`. The picker is a review tool and should not ship.
+
+### Can these be used legally?
+
+Not legal advice — but the position is straightforward:
+
+- **Copyright: clear.** Every mark is an original geometric construction drawn
+  for this project (circles, arcs, a polygon, stroked paths). None is traced
+  from or derived from an existing logo, so there is no third-party copyright
+  to license. They are the client's to use.
+- **Font: clear.** The wordmark is set in **Geist**, released by Vercel under
+  the **SIL Open Font License 1.1**, which permits commercial use and
+  explicitly covers logos. Converting the lettering to outlines (normal for a
+  final logo) is fine. The only OFL restrictions that matter here are that you
+  can't sell the font itself, and any *modified font files* you redistribute
+  must stay under OFL and drop the reserved name — neither applies to using it
+  in a logo.
+- **Trademark: the actual open question.** Copyright covers whether you may
+  *use* the artwork; trademark covers whether you may *own* it as a brand in
+  your class of trade. "Jireh" is used by many businesses, so before printing
+  it on anything, run a trademark search in the operating jurisdiction (in
+  India, the IP India public search) for the relevant Nice class — Class 9
+  covers measuring/sensing instruments. If the client wants exclusivity, that's
+  a registration, and worth an attorney's hour.
+
+The practical risk isn't the artwork, it's the name.
+
 ## Scroll animation
 
 `src/components/motion/` holds the reusable pieces:

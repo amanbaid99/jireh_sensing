@@ -1,7 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  useMotionValueEvent,
+} from "motion/react";
 import { PressureSensorArt } from "@/components/art/sensor-art";
 import { Eyebrow } from "@/components/site/ui";
 
@@ -58,20 +64,35 @@ export function Spotlight() {
     offset: ["start start", "end end"],
   });
 
+  // The product drifts and settles across the pin. Without this the frame
+  // is visually frozen between beats, which reads as "page over" — the
+  // single biggest reason this section felt like the end.
+  const artY = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
+  const artScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.97, 1, 0.97]);
+
   return (
     <section className="bg-invert text-invert-fg">
-      {/* Tall track: 4 annotation beats + a lead-in and lead-out */}
-      <div ref={ref} className="relative h-[420vh]">
+      {/* Tall track: 4 annotation beats. Kept tighter than it looks —
+          much longer and the pin outstays its welcome. */}
+      <div ref={ref} className="relative h-[340vh]">
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
           <div className="gutter">
-            <div className="mb-6 md:mb-10">
+            <div className="mb-4 md:mb-8">
               <Eyebrow tone="light">In detail — Pressure transmitter</Eyebrow>
               <h2 className="mt-5 max-w-2xl text-title font-medium tracking-[-0.03em] md:text-[2.6rem]">
                 Built for the process, not the catalogue photo.
               </h2>
+
+              {/* Progress lives up here with the copy, where the eye
+                  already is — and clear of the floating CTA bar, which
+                  was covering the old bottom-left cue. */}
+              <ScrollCue progress={scrollYProgress} reduced={!!reduced} />
             </div>
 
-            <div className="relative mx-auto w-full max-w-3xl">
+            <motion.div
+              style={reduced ? undefined : { y: artY, scale: artScale }}
+              className="relative mx-auto w-full max-w-3xl"
+            >
               <PressureSensorArt className="w-full" />
 
               {/* Leader lines drawn over the art */}
@@ -102,15 +123,7 @@ export function Spotlight() {
                   reduced={!!reduced}
                 />
               ))}
-            </div>
-          </div>
-
-          {/* Progress indicator */}
-          <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-3">
-            {ANNOTATIONS.map((_, i) => (
-              <Tick key={i} index={i} progress={scrollYProgress} reduced={!!reduced} />
-            ))}
-            <span className="label ml-2 text-invert-fg/35">Scroll</span>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -118,12 +131,107 @@ export function Spotlight() {
   );
 }
 
-/** Each annotation owns a quarter of the scroll track, with a short fade tail. */
+/**
+ * Each annotation owns a quarter of the track, but the bands deliberately
+ * OVERLAP their neighbours: the previous one is still fading as the next
+ * arrives. Without the overlap there was a dead frame between every beat
+ * where nothing was lit, and a dead frame reads as "nothing more here".
+ */
 const bandFor = (i: number) => {
   const size = 1 / ANNOTATIONS.length;
   const start = i * size;
-  return [start, start + size * 0.3, start + size * 0.85, start + size] as const;
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  return [
+    clamp(start - size * 0.12),
+    clamp(start + size * 0.2),
+    clamp(start + size * 0.86),
+    clamp(start + size * 1.12),
+  ] as const;
 };
+
+/**
+ * Explicit "there are four of these and you're on the first" affordance:
+ * a step counter, a segmented bar that fills, and a nudging chevron that
+ * retires once the visitor has actually started moving.
+ */
+function ScrollCue({
+  progress,
+  reduced,
+}: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  progress: any;
+  reduced: boolean;
+}) {
+  const [step, setStep] = useState(1);
+  const [engaged, setEngaged] = useState(false);
+
+  useMotionValueEvent(progress, "change", (p: number) => {
+    setStep(Math.min(ANNOTATIONS.length, Math.floor(p * ANNOTATIONS.length) + 1));
+    setEngaged(p > 0.06);
+  });
+
+  return (
+    <div className="mt-7 flex items-center gap-4">
+      <span className="label tabular-nums text-invert-fg/70">
+        {String(step).padStart(2, "0")}
+        <span className="text-invert-fg/30"> / {String(ANNOTATIONS.length).padStart(2, "0")}</span>
+      </span>
+
+      <span className="flex items-center gap-1.5" aria-hidden>
+        {ANNOTATIONS.map((_, i) => (
+          <Segment key={i} index={i} progress={progress} reduced={reduced} />
+        ))}
+      </span>
+
+      <motion.span
+        className="flex items-center gap-1.5 text-invert-fg/45"
+        animate={{ opacity: engaged ? 0 : 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        <span className="label">Keep scrolling</span>
+        <motion.svg
+          width="11"
+          height="11"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden
+          animate={reduced ? undefined : { y: [0, 3, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <path d="M6 1v9m0 0L2 6.5M6 10l4-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </motion.svg>
+      </motion.span>
+    </div>
+  );
+}
+
+/** One bar of the progress track — fills as its beat is reached. */
+function Segment({
+  index,
+  progress,
+  reduced,
+}: {
+  index: number;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  progress: any;
+  reduced: boolean;
+}) {
+  const size = 1 / ANNOTATIONS.length;
+  const scaleX = useTransform(
+    progress,
+    [index * size, (index + 1) * size],
+    [0, 1],
+  );
+
+  return (
+    <span className="relative block h-[3px] w-9 overflow-hidden rounded-full bg-invert-fg/15">
+      <motion.span
+        style={reduced ? { transform: "scaleX(1)" } : { scaleX }}
+        className="absolute inset-0 origin-left rounded-full bg-accent"
+      />
+    </span>
+  );
+}
 
 function Annotation({
   index,
@@ -206,27 +314,5 @@ function Leader({
         style={reduced ? { opacity: 1 } : { opacity }}
       />
     </>
-  );
-}
-
-function Tick({
-  index,
-  progress,
-  reduced,
-}: {
-  index: number;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  progress: any;
-  reduced: boolean;
-}) {
-  const [a, b, c, d] = bandFor(index);
-  const width = useTransform(progress, [a, b, c, d], [14, 34, 34, 14]);
-  const opacity = useTransform(progress, [a, b, c, d], [0.25, 1, 1, 0.25]);
-
-  return (
-    <motion.span
-      style={reduced ? { width: 20, opacity: 0.5 } : { width, opacity }}
-      className="h-px bg-accent"
-    />
   );
 }

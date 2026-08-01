@@ -95,6 +95,24 @@
   --foreground: var(--color-ink);
 }
 
+/* ---- Logo mark options -------------------------------------
+   All five marks are in the DOM; the picker sets data-logo on <html>
+   and CSS reveals one. Doing it in CSS (rather than React state) means
+   the pre-paint script settles it before the first frame, so the logo
+   never swaps after hydration.
+   TODO: once a mark is chosen, delete the rest and drop this block. */
+[data-logo-mark] {
+  display: none;
+}
+:root:not([data-logo]) [data-logo-mark="arcs"],
+:root[data-logo="arcs"] [data-logo-mark="arcs"],
+:root[data-logo="aperture"] [data-logo-mark="aperture"],
+:root[data-logo="waveform"] [data-logo-mark="waveform"],
+:root[data-logo="caliper"] [data-logo-mark="caliper"],
+:root[data-logo="hex"] [data-logo-mark="hex"] {
+  display: block;
+}
+
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
