@@ -19,8 +19,11 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-// TODO: set to the production domain before launch
-const siteUrl = "https://jirehsensing.com";
+// Canonical origin used for OG tags and absolute URLs.
+// Currently the GitHub Pages preview; TODO: switch to the real domain at launch.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://amanbaid99.github.io/jireh_sensing";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

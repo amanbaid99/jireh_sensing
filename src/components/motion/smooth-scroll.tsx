@@ -28,15 +28,31 @@ export function SmoothScroll() {
     };
     frame = requestAnimationFrame(raf);
 
-    // Let in-page anchors ride the same easing
+    // Let in-page anchors ride the same easing.
+    // Matching on the resolved pathname rather than a literal `href^="#"`
+    // matters once basePath is set: a link written as `/#capabilities`
+    // renders as `/jireh_sensing/#capabilities`, which no longer starts
+    // with a hash but is still the same page.
     const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+
       const anchor = (e.target as HTMLElement)?.closest?.(
-        'a[href^="#"]',
+        "a[href]",
       ) as HTMLAnchorElement | null;
-      if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = document.querySelector(id);
+      if (!anchor || anchor.target === "_blank") return;
+
+      const hash = anchor.hash;
+      if (!hash || hash === "#") return;
+      // `anchor.pathname`/`origin` are the browser-resolved absolute values
+      if (
+        anchor.origin !== window.location.origin ||
+        anchor.pathname.replace(/\/$/, "") !==
+          window.location.pathname.replace(/\/$/, "")
+      ) {
+        return;
+      }
+
+      const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
       lenis.scrollTo(target as HTMLElement, { offset: -80 });

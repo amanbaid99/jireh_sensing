@@ -84,8 +84,40 @@ configured and no enquiry is ever silently dropped. When a real handler exists
 (Formspree, Resend, an API route), replace `handleSubmit` with a fetch to it and
 keep the mailto as the failure fallback.
 
-## Deployment
+## Deployment — GitHub Pages
 
-Static-friendly — no server-side data fetching. Deploys to Vercel or Netlify
-as-is. For shared hosting, add `output: "export"` to `next.config.ts` and serve
-the `out/` directory.
+`.github/workflows/deploy.yml` builds a static export and publishes it to
+GitHub Pages on every push to `claude/jireh-sensing-website-ncispe` (the repo's
+default branch), or on demand via **Actions → Deploy to GitHub Pages → Run
+workflow**.
+
+Live URL: **https://amanbaid99.github.io/jireh_sensing/**
+
+### One-time setup (must be done in the GitHub UI)
+
+**Settings → Pages → Build and deployment → Source: _GitHub Actions_.**
+
+The workflow cannot set this itself. Until it's switched from "Deploy from a
+branch" to "GitHub Actions", the deploy job fails with a "Pages site not
+found"-style error even though the build succeeds.
+
+### How the subpath works
+
+Pages serves this as a *project* site under `/jireh_sensing/`, so assets and
+links need that prefix. `actions/configure-pages` reports the correct
+`base_path`, the workflow passes it in as `NEXT_PUBLIC_BASE_PATH`, and
+`next.config.ts` applies it as `basePath`/`assetPrefix`.
+
+Nothing is hardcoded to the repo name — renaming the repo, or moving to a
+custom domain at the apex (where `base_path` is empty), needs no code change.
+Locally the variable is unset, so `npm run dev` still serves from `/`.
+
+`trailingSlash: true` makes the export emit `products/index.html` rather than
+`products.html`, which is what Pages resolves most reliably.
+
+### Deploying elsewhere
+
+The export is a plain folder of static files. `npm run build` then upload
+`out/` to any host — Netlify, S3, cPanel. For a host serving at the domain
+root, leave `NEXT_PUBLIC_BASE_PATH` unset. Vercel works too, and you can drop
+`output: "export"` there if you later want server features.
