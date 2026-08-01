@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
 import { nav, company } from "@/lib/content";
 import { Wordmark } from "./wordmark";
-import { ThemeSwitcher } from "./theme-switcher";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -50,7 +49,7 @@ export function Nav() {
             <Wordmark className="h-6 w-auto md:h-7" />
           </Link>
 
-          <nav className="hidden items-center gap-9 lg:flex">
+          <nav className="hidden items-center gap-9 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
@@ -63,8 +62,6 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <ThemeSwitcher />
-
             <Link
               href="/contact"
               className="hidden items-center gap-2 rounded-full bg-cta px-5 py-2.5 text-[0.85rem] text-cta-fg transition-colors hover:bg-cta-hover hover:text-cta-hover-fg md:inline-flex"
@@ -77,7 +74,7 @@ export function Nav() {
 
             <button
               onClick={() => setOpen((v) => !v)}
-              className="relative z-10 flex h-10 w-10 items-center justify-center lg:hidden"
+              className="relative z-10 flex h-10 w-10 items-center justify-center md:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -105,7 +102,7 @@ export function Nav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-paper pt-16 lg:hidden"
+            className="fixed inset-0 z-40 bg-paper pt-16 md:hidden"
           >
             <nav className="gutter flex flex-col pt-8">
               {nav.map((item, i) => (

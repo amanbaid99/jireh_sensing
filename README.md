@@ -48,39 +48,39 @@ src/
     site/                 nav, footer, form, shared UI
 ```
 
-## Design system & themes
+## Design system
 
-Tokens live in `src/app/globals.css`. **No component or SVG hardcodes a hex
-value** — every colour resolves through a token, which is what lets the site
-re-skin at runtime.
+**Palette: Navy & Gold** — deep navy `#0B2D4D`, royal blue `#1565C0` buttons,
+gold `#D4A72C` as an accent only (never a surface), cool silver `#F1F4F7`
+technical sections, charcoal body text. Solid navy header.
 
-Three palettes ship, switchable from the dropdown in the navbar:
+Tokens live in `src/app/globals.css` under `@theme`. **No component or SVG
+hardcodes a hex value** — every colour resolves through a token, so re-skinning
+means editing that one block and nothing else.
 
-| Theme | Character |
-| --- | --- |
-| **Original** | Signal orange on warm neutral — bold, modern, product-led |
-| **Navy & Gold** | Deep navy + royal blue + gold accent, solid navy header |
-| **Midnight** | Dark chassis with signal cyan; renders lit against dark |
+### The rejected palettes
 
-The picker writes `data-theme` on `<html>` and persists to `localStorage`. An
-inline script in `layout.tsx` re-applies it before first paint, so navigating
-between pages never flashes the default palette.
+Two other directions were built and reviewed: **Original** (signal orange on
+warm neutral) and **Midnight** (dark chassis, signal cyan). Both are preserved
+in full on the **`theme-options`** branch, together with a live dropdown that
+switches between all three:
 
-**To add a theme:** copy a `:root[data-theme="…"]` block in `globals.css`,
-change the values, and register it in `src/lib/themes.ts`. Nothing else.
+```bash
+git checkout theme-options && npm install && npm run dev
+```
 
-**To lock one in:** move the winning block's values into `@theme`, delete the
-others, and remove `<ThemeSwitcher />` from `nav.tsx`. A public theme switcher
-on the final client site reads as indecision, so it should not ship.
+That branch is a frozen snapshot for reference — don't build on it. To revive a
+palette, copy its `:root[data-theme="…"]` block from that branch's
+`globals.css` into `@theme` here.
 
 Notable token groups beyond the neutral ramp and accent:
 
-- `--color-cta*` — solid buttons, kept separate from `accent` so a theme can
-  have blue buttons with a gold hover
-- `--color-invert*` — the dark alternating sections. In Midnight this is a
-  *lighter* panel rather than a flip to white, so the rhythm survives
+- `--color-cta*` — solid buttons, kept separate from `accent`: here that's a
+  royal blue button with a gold hover, which `accent` alone couldn't express.
+  Note the hover foreground is navy — white on gold fails contrast badly
+- `--color-invert*` — the alternating navy sections (spotlight, stats, footer)
 - `--color-art-*` — non-metal parts of the product SVGs (enclosures, tank
-  walls, liquid). Without these the level sensor's tank glares white on dark
+  walls, liquid), which need to track the palette rather than stay fixed
 - `--nav-bg` / `--nav-bg-scrolled` — not flat colours, so they sit outside
   `@theme`
 

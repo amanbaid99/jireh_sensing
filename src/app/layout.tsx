@@ -6,7 +6,6 @@ import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { StickyCta, ScrollProgress } from "@/components/site/sticky-cta";
 import { company } from "@/lib/content";
-import { themeInitScript } from "@/lib/themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -64,13 +63,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        {/* Applies the stored theme before first paint, so switching
-            palettes doesn't flash the default one on every navigation. */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
       <body className="flex min-h-full flex-col bg-paper">
         <SmoothScroll />
         <ScrollProgress />
